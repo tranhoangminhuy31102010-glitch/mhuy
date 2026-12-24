@@ -135,8 +135,8 @@
       '      <div id="login-error" class="form-error hidden"></div>' +
       '      <form id="login-form">' +
       '        <div class="form-group">' +
-      '          <label class="form-label" for="login-id">Tên đăng nhập hoặc Email</label>' +
-      '          <input id="login-id" class="form-control" type="text" placeholder="Nhập tên đăng nhập hoặc email" autocomplete="username" required>' +
+      '          <label class="form-label" for="login-id">Tên của bạn</label>' +
+      '          <input id="login-id" class="form-control" type="text" placeholder="Nhập tên đã đăng ký" autocomplete="username" required>' +
       '        </div>' +
       '        <div class="form-group">' +
       '          <label class="form-label" for="login-pass">Mật khẩu</label>' +
@@ -183,7 +183,7 @@
       var btn = container.querySelector('#login-submit-btn');
       btn.disabled = true;
       try {
-        var user = await S.login(idVal, passVal, remember);
+        var user = await S.login(idVal.indexOf('@') === -1 ? nameToId(idVal) : idVal, passVal, remember);
         if (QF.app && typeof QF.app.setPreviewMode === 'function') {
           QF.app.setPreviewMode(false);
         }
@@ -204,6 +204,14 @@
   /* ------------------------------------------------------------------------
      Mandatory Register View (Strong Password Policy, Always Regular User)
      ------------------------------------------------------------------------ */
+  // "Nguyễn Văn An" -> "nguyenvanan"; tên đăng nhập cũ giữ nguyên
+  function nameToId(name) {
+    var id = String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd')
+      .toLowerCase().replace(/[^a-z0-9_.-]/g, '');
+    if (id && id.length < 4) id += '_user';
+    return id.slice(0, 24);
+  }
+
   function renderRegisterView(container) {
     container.innerHTML =
       renderAuthThemeToggle() +
@@ -218,18 +226,8 @@
       '      <div id="reg-error" class="form-error hidden"></div>' +
       '      <form id="register-form">' +
       '        <div class="form-group">' +
-      '          <label class="form-label" for="reg-name">Họ và tên *</label>' +
-      '          <input id="reg-name" class="form-control" type="text" placeholder="Ví dụ: Nguyễn Văn An" minlength="2" maxlength="60" required>' +
-      '        </div>' +
-      '        <div class="form-row">' +
-      '          <div class="form-group">' +
-      '            <label class="form-label" for="reg-username">Tên đăng nhập *</label>' +
-      '            <input id="reg-username" class="form-control" type="text" placeholder="4–24 ký tự (chữ, số, _)" minlength="4" maxlength="24" autocomplete="username" required>' +
-      '          </div>' +
-      '          <div class="form-group">' +
-      '            <label class="form-label" for="reg-email">Email *</label>' +
-      '            <input id="reg-email" class="form-control" type="email" placeholder="ten@example.com" autocomplete="email" required>' +
-      '          </div>' +
+      '          <label class="form-label" for="reg-name">Tên của bạn *</label>' +
+      '          <input id="reg-name" class="form-control" type="text" placeholder="Ví dụ: Nguyễn Văn An" minlength="2" maxlength="60" autocomplete="username" required>' +
       '        </div>' +
       '        <div class="form-group" style="margin-bottom:6px;">' +
       '          <label class="form-label" for="reg-pass">Mật khẩu *</label>' +
@@ -239,10 +237,6 @@
       '          </div>' +
       '        </div>' +
                renderPasswordMeterHtml('reg') +
-      '        <div class="form-group">' +
-      '          <label class="form-label" for="reg-pass2">Xác nhận mật khẩu *</label>' +
-      '          <input id="reg-pass2" class="form-control" type="password" placeholder="Nhập lại mật khẩu" minlength="8" autocomplete="new-password" required>' +
-      '        </div>' +
       '        <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width:100%; padding:11px;">Đăng ký & Bắt đầu ôn tập</button>' +
       '      </form>' +
       '      <div style="text-align:center; margin-top:20px; padding-top:16px; border-top:1px solid var(--border-color); font-size:0.9rem;">' +
@@ -271,20 +265,12 @@
       e.preventDefault();
       errBox.classList.add('hidden');
       var displayName = container.querySelector('#reg-name').value;
-      var username = container.querySelector('#reg-username').value;
-      var email = container.querySelector('#reg-email').value;
+      var username = nameToId(displayName);
+      var email = username + '@quizflow.local';
       var pass = passInput.value;
-      var pass2 = container.querySelector('#reg-pass2').value;
-
       var pwCheck = U.validatePasswordStrength(pass);
       if (!pwCheck.valid) {
         errBox.textContent = pwCheck.error;
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      if (pass !== pass2) {
-        errBox.textContent = 'Mật khẩu xác nhận không khớp.';
         errBox.classList.remove('hidden');
         return;
       }
@@ -345,7 +331,7 @@
       '        <div id="profile-avatar-preview" class="avatar-circle" style="width:54px; height:54px; font-size:1.1rem; background:' + U.escapeHtml(selectedColor) + ';">' + U.escapeHtml(U.getInitials(user.displayName)) + '</div>' +
       '        <div>' +
       '          <div style="font-weight:700;">@' + U.escapeHtml(user.username) + '</div>' +
-      '          <div class="text-muted" style="font-size:0.85rem;">' + U.escapeHtml(user.email) + '</div>' +
+      '          <div class="text-muted" style="font-size:0.85rem;">' + U.escapeHtml(/@quizflow\.local$/.test(user.email) ? '' : user.email) + '</div>' +
       '        </div>' +
       '      </div>' +
       '      <form id="profile-form">' +

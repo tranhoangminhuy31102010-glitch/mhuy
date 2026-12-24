@@ -1,0 +1,28 @@
+{
+  "name": "QuizFlow — Ôn Tập Trắc Nghiệm",
+  "short_name": "QuizFlow",
+  "description": "Nền tảng ôn tập trắc nghiệm trực tuyến dành cho Học viên và Developer.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#EEF2FF",
+  "theme_color": "#4F46E5",
+  "lang": "vi",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

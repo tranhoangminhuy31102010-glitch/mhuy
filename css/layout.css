@@ -1,0 +1,501 @@
+/* ==========================================================================
+   QuizFlow Left-Sidebar Shell & Responsive Layout
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* App Shell: Fixed Left Sidebar + Flexible Workspace */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  width: 100%;
+}
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 4px 0 24px -8px rgba(30, 41, 99, 0.10), var(--glass-highlight);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--z-sidebar);
+  transition: width var(--transition-base), transform var(--transition-base);
+}
+
+.app-workspace {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left var(--transition-base);
+}
+
+/* Collapsed Desktop Sidebar */
+.app-shell.sidebar-collapsed .app-sidebar {
+  width: var(--sidebar-collapsed-width);
+}
+
+.app-shell.sidebar-collapsed .app-workspace {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.app-shell.sidebar-collapsed .sidebar-label,
+.app-shell.sidebar-collapsed .sidebar-section-title,
+.app-shell.sidebar-collapsed .sidebar-badge,
+.app-shell.sidebar-collapsed .sidebar-user-meta,
+.app-shell.sidebar-collapsed .brand-text,
+.app-shell.sidebar-collapsed .brand-role-tag,
+.app-shell.sidebar-collapsed .sidebar-auth-actions {
+  display: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+  padding: 14px 10px;
+}
+
+.app-shell.sidebar-collapsed .sidebar-header .brand-logo {
+  display: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar-link,
+.app-shell.sidebar-collapsed .sidebar-cta {
+  justify-content: center;
+  padding: 10px;
+}
+
+.app-shell.sidebar-collapsed .sidebar-user-card {
+  justify-content: center;
+  padding: 8px;
+}
+
+/* Quiz Focus Mode: distraction-free full-width workspace */
+.app-shell.quiz-focus-mode .app-sidebar {
+  transform: translateX(-100%);
+}
+
+.app-shell.quiz-focus-mode .app-workspace {
+  margin-left: 0;
+}
+
+.app-shell.quiz-focus-mode .app-topbar,
+.app-shell.quiz-focus-mode .site-footer {
+  display: none;
+}
+
+.app-shell.quiz-focus-mode .app-main {
+  padding-top: 14px;
+  padding-bottom: 40px;
+}
+
+.app-shell.quiz-focus-mode.sidebar-mobile-open .app-sidebar {
+  transform: translateX(0);
+  width: 276px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Mandatory Auth Gate Mode: hide shell chrome & center portal */
+.app-shell.auth-gate-mode .app-sidebar,
+.app-shell.auth-gate-mode .app-topbar,
+.app-shell.auth-gate-mode .preview-banner,
+.app-shell.auth-gate-mode .site-footer {
+  display: none !important;
+}
+
+.app-shell.auth-gate-mode .app-workspace {
+  margin-left: 0 !important;
+  background: transparent;
+}
+
+.app-shell.auth-gate-mode .app-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 14px;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 42;
+}
+
+/* Slim Contextual Topbar */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--topbar-height);
+  background: var(--bg-header);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px -6px rgba(30, 41, 99, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.topbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo:hover {
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary), var(--dev-accent));
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.brand-role-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: var(--dev-accent-soft);
+  color: var(--dev-accent-text);
+}
+
+.header-search {
+  position: relative;
+  width: 240px;
+}
+
+.header-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  font-size: 0.875rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.header-search input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--bg-surface-elevated);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.header-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+/* Preview Banner for Developer inspecting Regular User view */
+.preview-banner {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.84), rgba(79, 70, 229, 0.84));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  padding: 9px 0;
+  font-size: 0.875rem;
+}
+
+.preview-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Main Content Area */
+.app-main {
+  flex: 1;
+  padding: 26px 0 48px;
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Grids */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Quiz Player 2-column Layout */
+.quiz-player-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 22px;
+  align-items: start;
+}
+
+.quiz-sidebar-sticky {
+  position: sticky;
+  top: 84px;
+}
+
+@media (min-width: 961px) {
+  .quiz-player-layout.zen-collapsed {
+    grid-template-columns: minmax(0, 840px);
+    justify-content: center;
+  }
+
+  .quiz-player-layout.zen-collapsed .quiz-sidebar-sticky {
+    display: none;
+  }
+}
+
+/* Developer Editor Layout */
+.editor-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 84px;
+}
+
+/* Site Footer */
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-header);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  padding: 28px 0 22px;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 20px;
+}
+
+.footer-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.footer-bottom {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+/* Mobile Sidebar Trigger */
+.sidebar-mobile-btn {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .quiz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .app-workspace {
+    margin-left: 0 !important;
+  }
+
+  .app-sidebar {
+    transform: translateX(-100%);
+    width: 276px !important;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.sidebar-mobile-open .app-sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-mobile-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quiz-player-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quiz-sidebar-sticky {
+    position: static;
+  }
+
+  .app-shell.quiz-focus-mode .app-main {
+    padding-top: 0;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .header-search {
+    width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    padding: 0 14px;
+  }
+
+  .header-search {
+    display: none;
+  }
+
+  .quiz-grid,
+  .two-col-grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-main {
+    padding: 18px 0 80px;
+  }
+
+  .page-title {
+    font-size: 1.35rem;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

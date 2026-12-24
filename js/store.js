@@ -140,7 +140,8 @@
   }
 
   function setSession(sessionObj, remember, silent) {
-    var ttlMs = remember ? 7 * 24 * 3600 * 1000 : 8 * 3600 * 1000;
+    remember = true; // luôn giữ đăng nhập cho đến khi bấm Đăng xuất
+    var ttlMs = 365 * 24 * 3600 * 1000;
     var payload = Object.assign({}, sessionObj, {
       remember: Boolean(remember),
       expiresAt: sessionObj.expiresAt || (Date.now() + ttlMs)
